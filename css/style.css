@@ -1,0 +1,897 @@
+/*
+* Styluphora - Luxury Furniture Website
+* CSS Document
+*
+* Theme: Quiet Luxury / Modern Minimalist
+* Author: Gemini AI
+*/
+
+/* -------------------------------------------------------------------
+   1. Base Styles & Variables
+   ------------------------------------------------------------------- */
+:root {
+    --bg-primary: #F8F5F2;
+    --bg-accent: #EAE0D5;
+    --text-primary: #3C3633;
+    --font-heading: 'Lora', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --container-width: 1200px;
+    --container-padding: 1.5rem; /* 24px */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%; /* 16px */
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; } /* 40px */
+h2 { font-size: 2rem; } /* 32px */
+h3 { font-size: 1.5rem; } /* 24px */
+h4 { font-size: 1.25rem; } /* 20px */
+
+
+/* -------------------------------------------------------------------
+   2. Utility & Component Styles
+   ------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.container-small {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+/* -------------------------------------------------------------------
+   3. Header & Navigation (Mobile First)
+   ------------------------------------------------------------------- */
+.header {
+    background-color: var(--bg-primary);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header-content {
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* logo | nav links | icons */
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+}
+
+/* Styled text logo */
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    text-transform: none;
+}
+
+/* Hamburger Menu */
+.nav-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1000;
+}
+
+/* Place nav (and toggle) at the right on mobile */
+.nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-primary);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-primary);
+    transition: top 0.3s ease, transform 0.3s ease;
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+
+/* Mobile Navigation Menu (Hidden by default) */
+.nav-menu {
+    list-style: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex; /* Keep as flex for alignment */
+}
+
+/* Close button inside mobile menu */
+.nav-close {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.nav-close svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* Keep overlay links centered and unaffected by close button */
+.nav-menu { text-align: center; }
+.nav-close-item { position: absolute; top: 0; left: 0; }
+
+/* Hide hamburger when menu is open */
+.nav-toggle.is-active { display: none; }
+
+.nav-menu.is-active {
+    transform: translateX(0);
+}
+
+/* Right-side icon group (desktop/tablet) */
+.nav-icons {
+    display: none; /* hidden on mobile */
+    gap: 0.75rem;
+}
+
+.icon-button--sm {
+    width: 44px;
+    height: 44px;
+}
+
+.nav-link {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 1rem;
+    display: block;
+}
+
+.nav-menu .btn {
+    margin-top: 1.5rem;
+}
+
+
+/* -------------------------------------------------------------------
+   4. Page Sections (Mobile First)
+   ------------------------------------------------------------------- */
+
+/* Products (Collection) */
+.products {
+    background-color: transparent;
+}
+
+.products-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.product-media {
+    position: relative;
+    aspect-ratio: 16/10;
+    background: var(--bg-accent);
+}
+
+.product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-content {
+    padding: 1.5rem;
+}
+
+.product-title {
+    font-size: 1.375rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-desc {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.spec-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.spec-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.spec-list svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--text-primary);
+}
+
+.swatches {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.swatch-ivory { background: #F2EFEA; }
+.swatch-sand { background: #D9C9B8; }
+.swatch-charcoal { background: #3C3633; }
+.swatch-oat { background: #E6DED2; }
+.swatch-mocha { background: #C3A995; }
+
+.product-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-whatsapp svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* Hero Section */
+.hero {
+    min-height: calc(100vh - 80px); /* Full height minus header */
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background: url('../media/hero-background.png') no-repeat center center/cover;
+    background-color: var(--bg-accent);
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(248,245,242,0.35) 0%,
+        rgba(234,224,213,0.45) 100%
+    );
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms ease, transform 700ms ease;
+    position: relative; /* above overlay */
+}
+
+.hero-card {
+    background: rgba(248,245,242,0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(60,54,51,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.hero-eyebrow {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    margin-bottom: 0.75rem;
+    opacity: 0.85;
+}
+
+.hero-title {
+    font-size: 3rem; /* 48px */
+}
+.hero-small {
+    padding: 4rem 0;
+    text-align: center;
+    background-color: var(--bg-accent);
+}
+
+.hero-subtitle {
+    font-size: 1.125rem; /* 18px */
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+/* Featured Collection Section */
+.collection-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.collection-item {
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.collection-content {
+    padding: 2rem;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.process-step {
+    margin-bottom: 2.5rem;
+    border-left: 3px solid var(--bg-accent);
+    padding-left: 1.5rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--bg-accent);
+    border-radius: 4px;
+    font-family: var(--font-body);
+}
+
+.contact-info {
+    margin-top: 2rem;
+}
+
+
+
+
+/* Brand Promise Section */
+.promise-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    text-align: center;
+}
+
+.promise-icon {
+    margin: 0 auto 1.5rem;
+    width: 60px;
+    height: 60px;
+}
+
+/* Inspiration Gallery Section */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.gallery-item img {
+    transition: transform 0.4s ease;
+}
+
+.lazy-image {
+    opacity: 0;
+    transition: opacity 600ms ease, transform 0.4s ease;
+}
+.lazy-image.is-loaded {
+    opacity: 1;
+}
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.gallery-item:hover .lazy-image {
+    transform: scale(1.05);
+}
+
+
+/* Final CTA Section */
+.final-cta {
+    background-color: var(--bg-accent);
+    text-align: center;
+}
+
+/* Contact icon buttons */
+.icon-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.icon-button {
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--text-primary);
+    color: var(--text-primary);
+    background: transparent;
+    transition: all 0.25s ease;
+}
+
+.icon-button:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+}
+
+.icon-button svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+/* Worldwide Shipping Section */
+.worldwide-shipping {
+    background-color: var(--bg-accent);
+}
+
+.shipping-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+}
+
+.shipping-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+}
+
+/* Dropdown animation */
+.dropdown-menu {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Trigger hero content reveal */
+.hero-content.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding-top: 4rem;
+}
+
+.footer a {
+    color: var(--bg-primary);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-link img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Ensure SVG socials follow same sizing */
+.social-link svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--bg-primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.875rem;
+}
+
+/* WhatsApp Float */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.whatsapp-float svg {
+    width: 28px;
+    height: 28px;
+    fill: #FFFFFF;
+}
+
+/* -------------------------------------------------------------------
+   5. Tablet Styles
+   ------------------------------------------------------------------- */
+@media (min-width: 768px) {
+    h1 { font-size: 3.5rem; } /* 56px */
+    h2 { font-size: 2.5rem; } /* 40px */
+    
+    section { padding: 6rem 0; }
+
+    /* Navigation */
+    .nav-toggle {
+        display: none; /* Hide hamburger */
+    }
+
+    .nav-menu {
+        position: static;
+        flex-direction: row;
+        height: auto;
+        width: auto;
+        background: none;
+        transform: none;
+        display: flex; /* Ensure it's visible */
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .nav-icons {
+        display: inline-flex; /* show on tablet+ */
+    }
+
+    /* Hide the icon group duplicated inside the mobile menu on desktop */
+    .nav-icons-inline {
+        display: none !important;
+    }
+
+    /* Hide mobile-only close (X) in desktop/tablet */
+    .nav-close,
+    .nav-close-item {
+        display: none !important;
+    }
+
+    .nav-link {
+        font-size: 1rem;
+        font-weight: 400;
+        padding: 0;
+    }
+    
+    .nav-menu .btn {
+        margin-top: 0;
+        margin-left: 1rem;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--bg-primary);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-radius: 4px;
+        list-style: none;
+        padding: 0.5rem 0;
+        min-width: 200px;
+    }
+
+    .dropdown-item {
+        padding: 0.75rem 1.5rem;
+        display: block;
+        color: var(--text-primary);
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--bg-accent);
+    }
+
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+    /* Featured Collection */
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    /* Brand Promise */
+    .promise-grid {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    /* Products grid on tablet */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Worldwide Shipping layout */
+    .shipping-content {
+        grid-template-columns: auto 1fr;
+        text-align: left;
+        gap: 2rem;
+    }
+    .shipping-icon {
+        margin: 0;
+    }
+
+    .story-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+
+
+
+    /* Gallery */
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* Footer */
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .social-links {
+        justify-content: flex-start;
+    }
+}
+
+
+/* -------------------------------------------------------------------
+   6. Desktop Styles
+   ------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+    h1 { font-size: 4.5rem; } /* 72px */
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+    }
+
+    /* Featured Collection */
+    .collection-item {
+        display: flex;
+        align-items: center;
+        text-align: left;
+    }
+
+    /* Products grid on desktop */
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .collection-item:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+    
+    .collection-image {
+        flex: 1 1 50%;
+    }
+
+    .collection-content {
+        flex: 1 1 50%;
+    }
+    
+    /* Footer */
+    .footer-section {
+        flex: 1;
+    }
+}
+
